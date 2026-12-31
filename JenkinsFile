@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Building application...'
+
+                bat 'if not exist index.html exit /b 1'
+
+                echo 'Build successful!'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing application...'
+
+                bat 'findstr /C:"Welcome to Jenkins CI/CD" index.html'
+
+                echo 'All tests passed!'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+
+                bat 'if not exist C:\\JenkinsDeploy mkdir C:\\JenkinsDeploy'
+
+                bat 'copy /Y index.html C:\\JenkinsDeploy\\index.html'
+
+                echo 'Deployment successful!'
+            }
+        }
+    }
+}
