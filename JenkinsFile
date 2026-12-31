@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -7,7 +8,7 @@ pipeline {
             steps {
                 echo 'Building application...'
 
-                bat 'if not exist index.html exit /b 1'
+                sh 'test -f index.html'
 
                 echo 'Build successful!'
             }
@@ -17,7 +18,7 @@ pipeline {
             steps {
                 echo 'Testing application...'
 
-                bat 'findstr /C:"Welcome to Jenkins CI/CD" index.html'
+                sh 'grep -q "Welcome to Jenkins CI/CD" index.html'
 
                 echo 'All tests passed!'
             }
@@ -27,9 +28,9 @@ pipeline {
             steps {
                 echo 'Deploying application...'
 
-                bat 'if not exist C:\\JenkinsDeploy mkdir C:\\JenkinsDeploy'
+                sh 'mkdir -p /tmp/JenkinsDeploy'
 
-                bat 'copy /Y index.html C:\\JenkinsDeploy\\index.html'
+                sh 'cp index.html /tmp/JenkinsDeploy/index.html'
 
                 echo 'Deployment successful!'
             }
